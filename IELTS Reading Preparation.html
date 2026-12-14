@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IELTS Reading Preparation</title>
+<meta name="claude:search" content="Interactive IELTS-style reading practice for mobile (3 passages, 40 questions). Students enter their name, answer, submit, read explanations, see their score and send it to the teacher on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a37;--mut:#6b7280;--acc:#0f766e;--chip:#e6f2f0;--ok:#15803d;--okb:#e3f5e9;--no:#b91c1c;--nob:#fde8e8;--ln:#d6dbe0;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2027;--ink:#eef1f4;--mut:#9aa4b2;--acc:#5eead4;--chip:#223a37;--ok:#6ee7a0;--okb:#173a26;--no:#fca5a5;--nob:#3f1d1d;--ln:#343c46;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1b2027;--ink:#eef1f4;--mut:#9aa4b2;--acc:#5eead4;--chip:#223a37;--ok:#6ee7a0;--okb:#173a26;--no:#fca5a5;--nob:#3f1d1d;--ln:#343c46;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:14px}
+.c,section{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0;color:var(--acc)}
+.m{color:var(--mut);font-size:14px;margin:2px 0 8px}
+input{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid var(--ln);border-radius:10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.qq{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:10px 0}
+.qq p{margin:0 0 6px;font-size:15.5px}
+.ops{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);text-align:left}
+.ops button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.big{width:100%;background:var(--acc);color:var(--bg);border:0;font-weight:700;padding:14px;text-align:center}
+.qq.ok{border-color:var(--ok);background:var(--okb)}.qq.no{border-color:var(--no);background:var(--nob)}
+.ex{margin-top:8px;font-size:14.5px}
+a.wa{display:block;text-align:center;background:#25d366;color:#06361a;font-weight:700;padding:13px;border-radius:10px;text-decoration:none;margin-top:10px}
+.sc{font-size:34px;font-weight:800;color:var(--acc)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}.vo{padding-left:18px;margin:6px 0;font-size:14.5px}
+.err{color:var(--no);font-size:14px;min-height:18px}
+</style>
+</head>
+<body>
+<main>
+<div class="c">
+<h1>IELTS Reading Preparation</h1>
+<p class="m">Test 1 · 3 passages · 40 questions. Read each passage in your book or PDF first, then answer here. The short summaries are only reminders. Tap an answer and it locks at once, with the key and explanation shown right away. For written answers, type and tap Check answer. Unanswered questions count as wrong when you submit.</p>
+<input id="nm" placeholder="Full name" autocomplete="name">
+<input id="kl" placeholder="Class">
+</div>
+<div id="q"></div>
+<div class="c">
+<div class="err" id="er"></div>
+<button class="big" id="sb">Finish and see my score</button>
+</div>
+<div class="c" id="rs" hidden></div>
+</main>
+<script>
+var P=[
+{t:'Passage 1: The Davies Sisters',pg:'Book pp. 16–17 · Questions 1–13',s:'Two wealthy sisters from Wales built a large collection of French paintings in the early 20th century. They began with safe, popular works, then turned to Impressionism from 1912. The First World War and social conditions changed their direction, and their collection was later donated to a museum in Wales.'},
+{t:'Passage 2: Why we need silence',pg:'Book pp. 20–21 · Questions 14–26',s:'Too much noise harms health. Some cities have reduced it, and researchers are studying the benefits of silence, including flotation tanks. Silence does not suit everyone, but short, frequent moments of quiet can help.'},
+{t:'Passage 3: Book review, The World of Sugar',pg:'Book pp. 25–26 · Questions 27–40',s:'A review of a global history of sugar (cane and beet), covering labour systems, the power of companies and states, and the health effects of sugar, written in a neutral tone.'}];
+function L(s){return s.split('').map(function(x){return [x,'']})}
+var W=[['A','national governments'],['B','agricultural developments'],['C','less wealthy nations'],['D','untrained workers'],['E','small-scale cultivation'],['F','outdated methods'],['G','financial controls'],['H','migrant workers'],['I','powerful individuals and businesses']];
+var Pe=[['A','Nick Antonio'],['B','Justin Feinstein'],['C','Tal Dotan Ben-Soussan'],['D','Eric Pfeifer']];
+var Q=[
+[0,1,'f','Questions 1–7: ONE WORD ONLY. The sisters’ grandfather made his fortune in ___ and transportation.','mining','The text says shipping and mining industries. “Transportation” paraphrases “shipping”.'],
+[0,2,'f','Their ___ was designed to interest them in activities such as art collecting.','education','The text says the sisters’ education was geared toward such pursuits.'],
+[0,3,'f','They wrote lengthy ___ about what they saw in art galleries.','notes','The text says making extensive notes. “Lengthy” = “extensive”.'],
+[0,4,'f','Their ___ showed they liked Old Master paintings, but these were too expensive.','journals','The text says the sisters’ journals reveal their preference for Old Master paintings.'],
+[0,5,'f','Their first Impressionist paintings showed places in ___.','Venice','Their first purchases in October 1912 were scenes of Venice.'],
+[0,6,'f','During the war they worked in a ___ for soldiers in France.','canteen','They volunteered at a canteen for troops.'],
+[0,7,'f','They lived in the countryside and had no ___ who were artists.','friends','The text says they didn’t make friends with artists.'],
+[0,8,'t','Questions 8–13: The sisters’ childhood influenced how they decided to use their wealth.','TRUE','Their religious upbringing gave them a sense of social responsibility, so they used the inheritance for philanthropic purposes.'],
+[0,9,'t','The Corot paintings in their collection were bought from a gallery in France.','NOT GIVEN','Corot is mentioned as an early purchase, but where it was bought is not stated.'],
+[0,10,'t','Hugh Blaker was against their decision to buy Impressionist art.','FALSE','Blaker championed contemporary French art and had a hand in the decision. The text contradicts the statement.'],
+[0,11,'t','The Cézanne exhibition at the Bath gallery attracted large crowds.','NOT GIVEN','The paintings went on display in Bath, but nothing is said about how popular they were.'],
+[0,12,'t','The effects of the First World War made Gwendoline rethink her interest in buying art.','TRUE','She felt uncomfortable buying art amid poverty and upheaval after the war and turned to social causes.'],
+[0,13,'t','The sisters bought Impressionist art when few people were interested in it.','TRUE','The text says such art was routinely ignored by individuals and institutions.'],
+[1,14,'m','Questions 14–17: Which section (A–G) contains this information? Examples of ways to reduce the noise the public is exposed to.','C','Section C: quieter buses, a ban on petrol leaf blowers, fines for noisy vehicle modifications.',L('ABCDEFG')],
+[1,15,'m','Figures showing how big the noise problem is.','B','Section B: the WHO’s 40-decibel night limit and 1 in 5 Europeans exposed to harmful levels.',L('ABCDEFG')],
+[1,16,'m','A description of how our bodies change when we hear sudden noises.','A','Section A: blood pressure rises, muscles tense, hormones are released.',L('ABCDEFG')],
+[1,17,'m','Evidence that a fairly quiet place can be better than total silence.','G','Section G: participants felt more relaxed in an outdoor garden than in a completely silent room.',L('ABCDEFG')],
+[1,18,'f','Questions 18–21: ONE WORD ONLY. Flotation tanks let people concentrate on their own ___, which helps them relax.','breath','Section D: the ability to focus on the breath helps people reach a relaxed or meditative state.'],
+[1,19,'f','50 stressed people were given a ___ to complete before and after using a tank.','questionnaire','Section E: they answered a questionnaire before and after a flotation session.'],
+[1,20,'f','Participants reported fewer symptoms, relaxation and improved general ___.','wellbeing','Section E: an increase in feelings of relaxation and overall wellbeing.'],
+[1,21,'f','Brain activity decreased in regions associated with ___.','depression','Section E: the default mode network is commonly linked with depression.'],
+[1,22,'m','Questions 22–26: Who says this? Being placed in silence against your will is unpleasant and upsetting.','C','Ben-Soussan: when people do not want silence, it can be very distressing.',Pe],
+[1,23,'m','The trend towards quieter urban areas is likely to grow.','A','Antonio expects to see much more of this in the future.',Pe],
+[1,24,'m','When the senses get no input at all, the mind creates the illusion of images and sounds.','B','Feinstein: the brain fills the void, and some people even hear their eyes blinking.',Pe],
+[1,25,'m','Even a short time in silence can have a positive effect.','D','Pfeifer: frequent silence for a few minutes at a time can make a big difference.',Pe],
+[1,26,'m','Outer and inner quiet make us more aware of what is happening around us and help us respond well.','C','Ben-Soussan: it makes us more aware of the situation so we can give a more adequate response.',Pe],
+[2,27,'m','Questions 27–30: In paragraph 1, what does the reviewer suggest about growing and trading sugar?','B','Beet sugar is heavily subsidised and sold cheaply on world markets, so it has become more competitive internationally.',[['A','Sugar has played a major role in international relations.'],['B','Beet sugar has been made more internationally competitive.'],['C','Cane sugar is thought to be better quality than beet sugar.'],['D','New growing areas have increased production.']]],
+[2,28,'m','In paragraph 2, discussing Britain’s sugar market, the reviewer stresses...','A','Britain’s sources changed: own colonies, then Cuba and Brazil, then Europe, then a national beet industry.',[['A','how the sources used changed over time.'],['B','how agricultural developments affected trade.'],['C','how demand for sugar rose over the years.'],['D','growing support for ethical cultivation.']]],
+[2,29,'m','What is the reviewer doing in paragraph 3?','C','“Contrary to popular belief” signals that a common misconception is being corrected: cane was not only grown on large plantations.',[['A','describing an efficient approach to growing sugar'],['B','explaining why plantations declined'],['C','addressing a misconception about growing sugar cane'],['D','evaluating different approaches to growing sugar cane']]],
+[2,30,'m','In the final paragraph, what is the overall message of the book?','A','The reviewer says we could always have done without sugar, and the book shows its harm.',[['A','Sugar is a harmful and unnecessary product.'],['B','Economic pressure is needed to control sugar production.'],['C','Conditions for sugar workers should be improved.'],['D','Intensive marketing of sugar has had disastrous results.']]],
+[2,31,'m','Questions 31–36: Choose A–I. In big industries in Germany and the US, sugar farming depended on ___.','H','Polish workers in Germany and Mexicans in the US: imported labour means migrant workers.',W],
+[2,32,'m','In South Asia and Latin America, ___ continued.','E','Traditional methods on small farms continued.',W],
+[2,33,'m','Sugar production has involved ___ who wanted to protect their markets.','I','“Great firms” and the “sugar bourgeoisie” are powerful individuals and businesses.',W],
+[2,34,'m','In Cuba, the sugar industry had a major influence on ___.','A','Great interests influenced the policies of states, meaning national governments.',W],
+[2,35,'m','To support sugar producers, ___ were established.','G','Their interests were protected by trade barriers and subsidies, which are financial controls.',W],
+[2,36,'m','As a result, ___ were penalised.','C','It was the poor countries that came off worse.',W],
+[2,37,'y','Questions 37–40: Does this agree with the writer’s views? Sugar is now available in large quantities because of a range of agricultural developments.','YES','New techniques, varieties, fertilisers and irrigation turned sugar into a ubiquitous product.'],
+[2,38,'y','Advertisers first marketed sugar as a luxury product.','NOT GIVEN','Sugar was once seen as a luxury and later promoted as a source of energy. The writer never says advertisers first sold it as a luxury.'],
+[2,39,'y','The invention of high-fructose corn syrup was a positive development.','NO','The writer calls it a worrying development and a leading cause of obesity.'],
+[2,40,'y','High-fructose corn syrup is an ingredient in many processed foods.','YES','It is used in soft drinks and many processed foods.']
+];
+var V=[
+[['amass','mengumpulkan dalam jumlah besar'],['inheritance','warisan'],['philanthropic','dermawan, menyumbang untuk kebaikan orang lain'],['upbringing','didikan, pola asuh'],['geared toward','diarahkan pada'],['governess','guru pengasuh pribadi (perempuan)'],['coincide','bertepatan'],['retain','mempertahankan'],['Old Master','pelukis maestro sebelum tahun 1800'],['beyond one’s means','di luar kemampuan finansial'],['occupied','diduduki (oleh pihak musuh)'],['tedious','membosankan dan melelahkan'],['pioneer','perintis'],['upheaval','gejolak, kekacauan'],['legacy','warisan (budaya, nilai)'],['donate','menyumbangkan']],
+[['attuned','peka, selaras'],['detract from','mengurangi nilai atau manfaat'],['benign','tidak berbahaya'],['cardiovascular','berkaitan dengan jantung dan pembuluh darah'],['disturbance','gangguan'],['underestimated','diremehkan'],['decibel','satuan ukuran kebisingan'],['exposed to','terpapar'],['legislation','peraturan perundang-undangan'],['flotation tank','tangki apung'],['soundproof','kedap suara'],['sensory','berkaitan dengan indra'],['volition','kemauan sendiri'],['heightened','meningkat tajam'],['attainable','dapat dicapai'],['therapy','terapi']],
+[['subsidised','diberi subsidi'],['livelihood','mata pencaharian'],['abolition','penghapusan'],['labour-intensive','padat karya'],['dynasty','dinasti, keluarga yang berkuasa turun-temurun'],['bourgeoisie','kelas pemilik modal'],['trade barrier','hambatan dagang'],['refinement','pemurnian'],['diffusion','penyebaran'],['ubiquitous','ada di mana-mana'],['obstruction','penghalangan'],['outburst','ledakan (emosi)'],['continuity','kesinambungan'],['enzymatic','berkaitan dengan enzim'],['sweetening','pemanis']]
+];
+var A={},done=false,root=document.getElementById('q');
+function qh(q){var n=q[1],t=q[2],o='<div class="qq" id="q'+n+'"><p><b>'+n+'.</b> '+q[3]+'</p>';
+if(t=='f')o+='<input data-n="'+n+'" placeholder="Your answer" autocapitalize="off" autocomplete="off"><button data-n="'+n+'" data-c="1">Check answer</button>';
+else{var op=t=='t'?[['TRUE',''],['FALSE',''],['NOT GIVEN','']]:t=='y'?[['YES',''],['NO',''],['NOT GIVEN','']]:q[6];
+o+='<div class="ops">';op.forEach(function(x){o+='<button data-n="'+n+'" data-v="'+x[0]+'">'+(x[1]&&t=='m'?x[0]+'. '+x[1]:x[0])+'</button>'});o+='</div>'}
+return o+'<div class="ex" hidden></div></div>'}
+root.innerHTML=P.map(function(p,i){return '<section><h2>'+p.t+'</h2><p class="m">'+p.pg+'</p><p>'+p.s+'</p><details><summary>Vocabulary to help</summary><ul class="vo">'+V[i].map(function(w){return '<li><b>'+w[0]+'</b> · '+w[1]+'</li>'}).join('')+'</ul></details>'+Q.filter(function(q){return q[0]==i}).map(qh).join('')+'</section>'}).join('');
+var X={1:'Di teks ada “shipping and mining industries”. “Transportation” di soal itu parafrase dari “shipping”, jadi kata yang kosong adalah mining.',2:'Teks bilang pendidikan mereka (“education”) memang diarahkan ke kegiatan seperti mengoleksi seni.',3:'Di teks: “making extensive notes”. “Lengthy” di soal sepadan dengan “extensive”, jadi jawabannya notes.',4:'Teks menyebut jurnal mereka (“journals”) menunjukkan selera pada lukisan Old Master, padahal harganya di luar kemampuan mereka.',5:'Pembelian Impresionis pertama, Oktober 1912, berupa pemandangan Venice (Venesia).',6:'Mereka jadi sukarelawan di canteen untuk tentara di Troyes, Prancis.',7:'Teks bilang mereka tidak berteman dengan seniman (“didn’t make friends with artists”). Jadi jawabannya friends.',8:'Didikan religius di Wales menumbuhkan rasa tanggung jawab sosial, lalu warisan mereka dipakai untuk tujuan filantropi. Jadi masa kecil memang memengaruhi: TRUE.',9:'Corot memang disebut sebagai pembelian awal, tapi teks tidak bilang di mana lukisannya dibeli. Infonya tidak ada, jadi NOT GIVEN.',10:'Blaker justru pendukung seni Prancis kontemporer dan ikut memengaruhi keputusan itu. Teks bertentangan dengan pernyataan, jadi FALSE, bukan NOT GIVEN.',11:'Lukisan Cézanne dipajang di galeri Bath, tapi teks tidak membahas seberapa ramai atau populer pamerannya. NOT GIVEN.',12:'Gwendoline tidak nyaman membeli seni saat ada kemiskinan dan kekacauan sosial akibat perang, lalu beralih ke isu sosial. Artinya dia menimbang ulang minatnya: TRUE.',13:'Teks bilang seni Impresionis saat itu “routinely ignored”, biasanya diabaikan. Artinya sangat sedikit orang yang membelinya: TRUE.',14:'Paragraf C berisi contoh langkah nyata: bus lebih senyap, larangan leaf blower bertenaga bensin, dan denda untuk kendaraan yang dimodifikasi jadi berisik.',15:'Paragraf B penuh data: batas 40 desibel dari WHO dan setidaknya 1 dari 5 orang di Eropa terpapar bising yang berbahaya.',16:'Paragraf A menjelaskan reaksi tubuh saat ada suara mendadak: tekanan darah naik, otot tegang, kelenjar melepas hormon.',17:'Paragraf G memuat studi Pfeifer: peserta lebih rileks di taman terbuka daripada di ruangan yang benar-benar sunyi.',18:'Paragraf D: kemampuan memusatkan perhatian pada napas yang membuat orang rileks atau meditatif. Kata breath muncul tepat di kalimat itu.',19:'Paragraf E: 50 peserta mengisi questionnaire sebelum dan sesudah sesi float.',20:'Paragraf E: rasa rileks naik bersama “overall wellbeing”. Soalnya meminta “general ___”, jadi kata yang pas adalah wellbeing.',21:'Paragraf E: DMN adalah kumpulan area otak yang biasanya dikaitkan dengan depression.',22:'Ben-Soussan bilang kalau orang tidak mau hening, itu bisa sangat menekan (“very distressing”). Cocok dengan “unpleasant and upsetting”.',23:'Antonio bilang dia memperkirakan akan lebih banyak lagi kota yang tenang di masa depan. Itu inti dari “trend ... likely to grow”.',24:'Feinstein menjelaskan otak mengisi kekosongan saat tidak ada input, sampai ada yang mendengar suara kedipan matanya sendiri. Itu yang dimaksud “illusion of images and sounds”.',25:'Pfeifer: lebih baik sering hening beberapa menit daripada sekali seminggu dalam waktu lama. Jadi hening singkat pun berguna.',26:'Ben-Soussan: tenang di luar dan di dalam membuat kita lebih sadar situasi sehingga bisa merespons dengan tepat. Soal 22 dan 26 sama-sama C, dan itu boleh.',27:'Gula bit disubsidi besar-besaran dan dijual murah di pasar dunia, sampai mengancam produsen tebu. Artinya bit dibuat lebih kompetitif secara internasional.',28:'Penulis menelusuri sumber gula Inggris yang terus berganti: koloni sendiri, lalu Kuba dan Brasil, lalu Eropa, lalu industri bit nasional.',29:'Frasa “Contrary to popular belief” menandakan penulis sedang meluruskan anggapan keliru bahwa tebu hanya ditanam di perkebunan besar.',30:'Di paragraf terakhir penulis bilang kita sebenarnya selalu bisa hidup tanpa gula. Ditambah dampak buruknya, pesan intinya: gula berbahaya dan tidak perlu.',31:'Pekerja Polandia di Jerman dan Meksiko di AS adalah tenaga kerja pendatang (“imported labour”), yaitu migrant workers.',32:'Teks bilang metode tradisional di lahan kecil tetap bertahan di Asia Selatan dan Amerika Latin. Itu small-scale cultivation. Opsi F salah karena teks tidak menyebutnya “usang”.',33:'“Great firms” dan “sugar bourgeoisie” berarti individu dan perusahaan yang berkuasa.',34:'Kepentingan besar memengaruhi kebijakan negara, jadi yang dipengaruhi adalah national governments.',35:'Kepentingan produsen dilindungi lewat trade barriers dan subsidi. Keduanya termasuk kontrol keuangan.',36:'Dalam perebutan kendali industri, negara-negara miskin yang paling dirugikan, jadi less wealthy nations.',37:'Teknik baru, varietas, pupuk, dan irigasi membuat gula melimpah di mana-mana. Penulis sepakat dengan hal itu.',38:'Penulis hanya bilang gula dulu dianggap barang mewah, lalu dipromosikan sebagai sumber energi. Dia tidak bilang pengiklan awalnya memasarkannya sebagai barang mewah, jadi NOT GIVEN.',39:'Penulis menyebut perkembangan baru ini “worrying” dan sirupnya penyebab utama obesitas. Pandangannya jelas negatif, jadi NO.',40:'Teks bilang sirup itu dipakai di minuman ringan dan banyak makanan olahan, sesuai dengan pernyataan.'};
+var R={};
+function g(n){var d=document.getElementById('q'+n);if(d.dataset.l)return;d.dataset.l=1;var q=Q.filter(function(x){return x[1]==n})[0],a=A[n]||'',ok=String(a).trim().toLowerCase()===q[4].toLowerCase();R[n]=ok;d.className='qq '+(ok?'ok':'no');d.querySelectorAll('input,button').forEach(function(x){x.disabled=true});var e=d.querySelector('.ex');e.hidden=false;e.innerHTML=(ok?'✔ Benar! ':'✘ Jawabanmu: '+(a?a:'(kosong)')+'. Kunci: <b>'+q[4]+'</b>. ')+(X[n]||q[5])}
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||done)return;var n=b.dataset.n;if(b.dataset.c){if(String(A[n]||'').trim())g(n);return}A[n]=b.dataset.v;b.classList.add('on');g(n)});
+root.addEventListener('input',function(e){if(!done&&e.target.dataset.n)A[e.target.dataset.n]=e.target.value});
+root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.n&&String(A[e.target.dataset.n]||'').trim())g(e.target.dataset.n)});
+document.getElementById('sb').addEventListener('click',function(){
+var nm=document.getElementById('nm').value.trim(),kl=document.getElementById('kl').value.trim(),er=document.getElementById('er');
+if(!nm){er.textContent='Please enter your name first.';document.getElementById('nm').focus();return}
+if(done)return;er.textContent='';
+var sc=0,pp=[0,0,0];
+Q.forEach(function(q){g(q[1]);if(R[q[1]]){sc++;pp[q[0]]++}});
+done=true;document.querySelectorAll('input,.ops button').forEach(function(x){x.disabled=true});
+var tx='Hello Ms. Retno, here is my result for IELTS Reading Preparation (Test 1).\nName: '+nm+(kl?'\nClass: '+kl:'')+'\nScore: '+sc+'/40\nPassage 1: '+pp[0]+'/13 · Passage 2: '+pp[1]+'/13 · Passage 3: '+pp[2]+'/14';
+var r=document.getElementById('rs');r.hidden=false;
+r.innerHTML='<p class="m">Result for '+nm.replace(/</g,'&lt;')+'</p><div class="sc">'+sc+' / 40</div><p>Passage 1: '+pp[0]+'/13 · Passage 2: '+pp[1]+'/13 · Passage 3: '+pp[2]+'/14</p><p class="m">Scroll up to read the explanation for each question.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/6281291042989?text='+encodeURIComponent(tx)+'">Send my score to Ms. Retno on WhatsApp</a>';
+document.getElementById('sb').disabled=true;r.scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>
